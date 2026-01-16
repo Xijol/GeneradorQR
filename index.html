@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Códigos QR</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-qrcode"></i> Generador de Códigos QR</h1>
+            <p>Crea códigos QR personalizados de forma rápida y sencilla</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="qrText">Texto o URL:</label>
+                    <textarea 
+                        id="qrText" 
+                        placeholder="Ingresa el texto o URL que quieres convertir en código QR..."
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="options-grid">
+                    <div class="input-group">
+                        <label for="qrSize">Tamaño:</label>
+                        <select id="qrSize">
+                            <option value="128">128x128</option>
+                            <option value="256" selected>256x256</option>
+                            <option value="384">384x384</option>
+                            <option value="512">512x512</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="qrColor">Color:</label>
+                        <input type="color" id="qrColor" value="#000000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="qrBgColor">Fondo:</label>
+                        <input type="color" id="qrBgColor" value="#ffffff">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="qrLevel">Nivel de error:</label>
+                        <select id="qrLevel">
+                            <option value="L">Bajo (7%)</option>
+                            <option value="M" selected>Medio (15%)</option>
+                            <option value="Q">Alto (25%)</option>
+                            <option value="H">Muy Alto (30%)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> Generar QR
+                    </button>
+                    <button id="downloadBtn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-download"></i> Descargar
+                    </button>
+                    <button id="resetBtn" class="btn btn-tertiary">
+                        <i class="fas fa-redo"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <div class="qr-container">
+                    <div id="qrcode" class="qr-code-wrapper">
+                        <div class="placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <p>El código QR aparecerá aquí</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Hecho con <i class="fas fa-heart"></i> y JavaScript</p>
+            <div class="social-links">
+                <a href="https://github.com/tu-usuario/qr-generator" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://twitter.com/tu-usuario" target="_blank">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Librería QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
